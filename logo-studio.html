@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Design Studio - Tanner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #7c3aed;
+            --secondary-color: #8b5cf6;
+            --accent-color: #10b981;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --bg-primary: #030712;
+            --bg-secondary: #0f172a;
+            --bg-dark: #000000;
+            --text-dark: #ffffff;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(3, 7, 18, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .back-btn {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            margin-top: 100px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Logo Canvas */
+        .logo-section {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .canvas-container {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #1e293b;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        #logoCanvas {
+            border: 2px solid #1e293b;
+            border-radius: 15px;
+            background: white;
+            cursor: crosshair;
+        }
+
+        .canvas-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            border: 1px solid #1e293b;
+        }
+
+        .control-group {
+            margin-bottom: 2rem;
+        }
+
+        .control-group h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-item {
+            margin-bottom: 1rem;
+        }
+
+        .control-item label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .control-item input,
+        .control-item select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .control-item input:focus,
+        .control-item select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover,
+        .color-option.active {
+            border-color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .style-presets {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .style-preset {
+            padding: 0.75rem;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .style-preset:hover,
+        .style-preset.active {
+            border-color: var(--primary-color);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        /* Generated Logos Gallery */
+        .gallery-section {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .logo-item {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .logo-item canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .logo-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .logo-item p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .logo-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .canvas-controls {
+                flex-direction: column;
+            }
+
+            .style-presets {
+                grid-template-columns: 1fr;
+            }
+
+            .logos-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Logo Design Studio</div>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header fade-in">
+            <h1>AI Logo Design Studio</h1>
+            <p>Create unique, professional logos with our AI-powered design tool. Customize colors, styles, and elements to match your brand perfectly.</p>
+        </div>
+
+        <!-- Logo Creation Section -->
+        <div class="logo-section">
+            <!-- Canvas Area -->
+            <div class="canvas-container slide-in">
+                <div class="canvas-wrapper">
+                    <canvas id="logoCanvas" width="400" height="400"></canvas>
+                </div>
+                <div class="canvas-controls">
+                    <button class="btn btn-primary" id="generateBtn">
+                        <i class="fas fa-magic"></i> Generate Logo
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-panel slide-in">
+                <!-- Company Name -->
+                <div class="control-group">
+                    <h3><i class="fas fa-building"></i> Company Name</h3>
+                    <div class="control-item">
+                        <input type="text" id="companyName" placeholder="Enter company name" value="TECHNOVA">
+                    </div>
+                </div>
+
+                <!-- Logo Style -->
+                <div class="control-group">
+                    <h3><i class="fas fa-palette"></i> Logo Style</h3>
+                    <div class="control-item">
+                        <div class="style-presets">
+                            <div class="style-preset active" data-style="modern">Modern</div>
+                            <div class="style-preset" data-style="classic">Classic</div>
+                            <div class="style-preset" data-style="minimal">Minimal</div>
+                            <div class="style-preset" data-style="playful">Playful</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Scheme -->
+                <div class="control-group">
+                    <h3><i class="fas fa-paint-brush"></i> Color Scheme</h3>
+                    <div class="control-item">
+                        <div class="color-picker">
+                            <div class="color-option active" style="background: #8b5cf6;" data-color="#8b5cf6"></div>
+                            <div class="color-option" style="background: #06b6d4;" data-color="#06b6d4"></div>
+                            <div class="color-option" style="background: #10b981;" data-color="#10b981"></div>
+                            <div class="color-option" style="background: #f59e0b;" data-color="#f59e0b"></div>
+                            <div class="color-option" style="background: #ef4444;" data-color="#ef4444"></div>
+                            <div class="color-option" style="background: #6366f1;" data-color="#6366f1"></div>
+                            <div class="color-option" style="background: #ec4899;" data-color="#ec4899"></div>
+                            <div class="color-option" style="background: #8b5a2b;" data-color="#8b5a2b"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Font Style -->
+                <div class="control-group">
+                    <h3><i class="fas fa-font"></i> Font Style</h3>
+                    <div class="control-item">
+                        <select id="fontStyle">
+                            <option value="Inter">Inter (Modern)</option>
+                            <option value="Playfair Display">Playfair (Elegant)</option>
+                            <option value="Roboto">Roboto (Clean)</option>
+                            <option value="Poppins">Poppins (Friendly)</option>
+                            <option value="Montserrat">Montserrat (Professional)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Logo Type -->
+                <div class="control-group">
+                    <h3><i class="fas fa-shapes"></i> Logo Type</h3>
+                    <div class="control-item">
+                        <select id="logoType">
+                            <option value="text">Text Only</option>
+                            <option value="icon">Icon + Text</option>
+                            <option value="symbol">Symbol</option>
+                            <option value="monogram">Monogram</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generated Logos Gallery -->
+        <div class="gallery-section fade-in">
+            <h2>Generated Logos</h2>
+            <div class="logos-grid" id="logosGrid">
+                <!-- Generated logos will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Canvas setup
+        const canvas = document.getElementById('logoCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentColor = '#8b5cf6';
+        let currentStyle = 'modern';
+        let currentFont = 'Inter';
+        let currentLogoType = 'text';
+        let generatedLogos = [];
+
+        // Initialize canvas
+        function initCanvas() {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawLogo();
+        }
+
+        // Draw logo based on current settings
+        function drawLogo() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const companyName = document.getElementById('companyName').value || 'TECHNOVA';
+            
+            switch (currentLogoType) {
+                case 'text':
+                    drawTextLogo(companyName);
+                    break;
+                case 'icon':
+                    drawIconLogo(companyName);
+                    break;
+                case 'symbol':
+                    drawSymbolLogo(companyName);
+                    break;
+                case 'monogram':
+                    drawMonogramLogo(companyName);
+                    break;
+            }
+        }
+
+        // Draw text-only logo
+        function drawTextLogo(text) {
+            ctx.fillStyle = currentColor;
+            ctx.font = `bold 48px ${currentFont}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Add gradient effect for modern style
+            if (currentStyle === 'modern') {
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                gradient.addColorStop(0, currentColor);
+                gradient.addColorStop(1, adjustColor(currentColor, 20));
+                ctx.fillStyle = gradient;
+            }
+            
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            // Add subtitle for some styles
+            if (currentStyle === 'classic') {
+                ctx.font = `16px ${currentFont}`;
+                ctx.fillStyle = '#666';
+                ctx.fillText('EST. 2024', canvas.width / 2, canvas.height / 2 + 40);
+            }
+        }
+
+        // Draw icon + text logo
+        function drawIconLogo(text) {
+            const iconSize = 80;
+            const iconX = canvas.width / 2 - 100;
+            const iconY = canvas.height / 2;
+            const textX = canvas.width / 2 + 50;
+            const textY = canvas.height / 2;
+
+            // Draw icon
+            ctx.fillStyle = currentColor;
+            drawIcon(iconX, iconY, iconSize);
+
+            // Draw text
+            ctx.fillStyle = currentColor;
+            ctx.font = `bold 32px ${currentFont}`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, textX, textY);
+        }
+
+        // Draw symbol logo
+        function drawSymbolLogo(text) {
+            const symbolSize = 120;
+            const symbolX = canvas.width / 2;
+            const symbolY = canvas.height / 2 - 30;
+            const textY = canvas.height / 2 + 60;
+
+            // Draw symbol
+            ctx.fillStyle = currentColor;
+            drawSymbol(symbolX, symbolY, symbolSize);
+
+            // Draw text below
+            ctx.font = `bold 24px ${currentFont}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, canvas.width / 2, textY);
+        }
+
+        // Draw monogram logo
+        function drawMonogramLogo(text) {
+            const initials = text.substring(0, 2).toUpperCase();
+            const size = 100;
+            const x = canvas.width / 2;
+            const y = canvas.height / 2;
+
+            // Draw background circle
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Draw initials
+            ctx.fillStyle = 'white';
+            ctx.font = `bold 48px ${currentFont}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(initials, x, y);
+        }
+
+        // Draw various icons
+        function drawIcon(x, y, size) {
+            const iconType = Math.floor(Math.random() * 4);
+            
+            switch (iconType) {
+                case 0: // Circle
+                    ctx.beginPath();
+                    ctx.arc(x, y, size / 2, 0, 2 * Math.PI);
+                    ctx.fill();
+                    break;
+                case 1: // Square
+                    ctx.fillRect(x - size / 2, y - size / 2, size, size);
+                    break;
+                case 2: // Triangle
+                    ctx.beginPath();
+                    ctx.moveTo(x, y - size / 2);
+                    ctx.lineTo(x - size / 2, y + size / 2);
+                    ctx.lineTo(x + size / 2, y + size / 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                case 3: // Star
+                    drawStar(x, y, size / 2);
+                    break;
+            }
+        }
+
+        // Draw various symbols
+        function drawSymbol(x, y, size) {
+            const symbolType = Math.floor(Math.random() * 3);
+            
+            switch (symbolType) {
+                case 0: // Abstract shape
+                    ctx.beginPath();
+                    ctx.moveTo(x - size / 2, y - size / 2);
+                    ctx.lineTo(x + size / 2, y - size / 2);
+                    ctx.lineTo(x, y + size / 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    break;
+                case 1: // Connected circles
+                    ctx.beginPath();
+                    ctx.arc(x - size / 3, y, size / 3, 0, 2 * Math.PI);
+                    ctx.arc(x + size / 3, y, size / 3, 0, 2 * Math.PI);
+                    ctx.fill();
+                    break;
+                case 2: // Geometric pattern
+                    for (let i = 0; i < 4; i++) {
+                        ctx.save();
+                        ctx.translate(x, y);
+                        ctx.rotate((i * Math.PI) / 2);
+                        ctx.fillRect(-size / 4, -size / 4, size / 2, size / 2);
+                        ctx.restore();
+                    }
+                    break;
+            }
+        }
+
+        // Draw star
+        function drawStar(x, y, radius) {
+            const spikes = 5;
+            const outerRadius = radius;
+            const innerRadius = radius * 0.5;
+
+            ctx.beginPath();
+            for (let i = 0; i < spikes * 2; i++) {
+                const angle = (i * Math.PI) / spikes;
+                const r = i % 2 === 0 ? outerRadius : innerRadius;
+                const px = x + Math.cos(angle) * r;
+                const py = y + Math.sin(angle) * r;
+                
+                if (i === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Adjust color brightness
+        function adjustColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        // Event listeners
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            drawLogo();
+            addToGallery();
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'logo.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+
+        // Color picker
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                currentColor = option.dataset.color;
+                drawLogo();
+            });
+        });
+
+        // Style presets
+        document.querySelectorAll('.style-preset').forEach(preset => {
+            preset.addEventListener('click', () => {
+                document.querySelectorAll('.style-preset').forEach(p => p.classList.remove('active'));
+                preset.classList.add('active');
+                currentStyle = preset.dataset.style;
+                drawLogo();
+            });
+        });
+
+        // Font style
+        document.getElementById('fontStyle').addEventListener('change', (e) => {
+            currentFont = e.target.value;
+            drawLogo();
+        });
+
+        // Logo type
+        document.getElementById('logoType').addEventListener('change', (e) => {
+            currentLogoType = e.target.value;
+            drawLogo();
+        });
+
+        // Company name
+        document.getElementById('companyName').addEventListener('input', () => {
+            drawLogo();
+        });
+
+        // Add logo to gallery
+        function addToGallery() {
+            const logoData = {
+                canvas: canvas.toDataURL(),
+                name: document.getElementById('companyName').value || 'TECHNOVA',
+                style: currentStyle,
+                color: currentColor,
+                timestamp: new Date().toLocaleTimeString()
+            };
+
+            generatedLogos.unshift(logoData);
+            if (generatedLogos.length > 8) {
+                generatedLogos.pop();
+            }
+
+            updateGallery();
+        }
+
+        // Update gallery display
+        function updateGallery() {
+            const grid = document.getElementById('logosGrid');
+            grid.innerHTML = '';
+
+            generatedLogos.forEach((logo, index) => {
+                const logoItem = document.createElement('div');
+                logoItem.className = 'logo-item fade-in';
+                logoItem.style.animationDelay = `${index * 0.1}s`;
+
+                logoItem.innerHTML = `
+                    <canvas width="150" height="150"></canvas>
+                    <h4>${logo.name}</h4>
+                    <p>${logo.style} • ${logo.timestamp}</p>
+                `;
+
+                // Draw logo on gallery canvas
+                const galleryCanvas = logoItem.querySelector('canvas');
+                const galleryCtx = galleryCanvas.getContext('2d');
+                const img = new Image();
+                img.onload = () => {
+                    galleryCtx.drawImage(img, 0, 0, 150, 150);
+                };
+                img.src = logo.canvas;
+
+                // Download functionality
+                logoItem.addEventListener('click', () => {
+                    const link = document.createElement('a');
+                    link.download = `${logo.name}_logo.png`;
+                    link.href = logo.canvas;
+                    link.click();
+                });
+
+                grid.appendChild(logoItem);
+            });
+        }
+
+        // Initialize
+        initCanvas();
+
+        // Add some sample logos to gallery
+        setTimeout(() => {
+            for (let i = 0; i < 4; i++) {
+                currentColor = ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b'][i];
+                currentStyle = ['modern', 'classic', 'minimal', 'playful'][i];
+                currentLogoType = ['text', 'icon', 'symbol', 'monogram'][i];
+                document.getElementById('companyName').value = ['TECHNOVA', 'INNOVATE', 'FUTURE', 'CREATIVE'][i];
+                drawLogo();
+                addToGallery();
+            }
+            // Reset to default
+            currentColor = '#8b5cf6';
+            currentStyle = 'modern';
+            currentLogoType = 'text';
+            document.getElementById('companyName').value = 'TECHNOVA';
+            drawLogo();
+        }, 1000);
+    </script>
+</body>
+</html>
